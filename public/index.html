@@ -113,9 +113,6 @@
                     </nav>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button onclick="openAddModal()" class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center gap-1">
-                        <span>➕</span> Add Room
-                    </button>
                     <button id="switchToAdminBtn" onclick="switchPortal('admin')" class="hidden bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-2 rounded-lg transition">
                         🛡️ Admin Page
                     </button>
@@ -174,7 +171,6 @@
                     </div>
                     <div class="flex gap-2">
                         <button onclick="showStudentTab('home')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-3 py-2 rounded-lg font-semibold">&larr; Home</button>
-                        <button onclick="openAddModal()" class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-2 rounded-lg font-bold">➕ Add Room</button>
                     </div>
                 </div>
 
@@ -271,9 +267,6 @@
                 <p class="text-xs text-blue-200">Admin Inventory, Paystack &amp; Notification Control</p>
             </div>
             <div class="flex items-center gap-3">
-                <button onclick="switchPortal('student')" class="bg-white hover:bg-blue-50 text-blue-700 text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center gap-1">
-                    <span>🎓</span> Student Page
-                </button>
                 <button onclick="openAddModal()" class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center gap-1">
                     <span>➕</span> Add Room
                 </button>
@@ -542,7 +535,7 @@
                 studentContainer.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-8">No matching rooms found.</p>';
                 return;
             }
-            studentContainer.innerHTML = filtered.map(r => renderRoomCard(r, true, true)).join('');
+            studentContainer.innerHTML = filtered.map(r => renderRoomCard(r, false, true)).join('');
         }
 
         async function loadRooms() {
