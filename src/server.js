@@ -37,6 +37,33 @@ app.get('/api/users', async (req, res) => {
     }
 });
 
+// Register a new student account
+app.post('/api/users/register', async (req, res) => {
+    try {
+        const { full_name, student_id, email, phone } = req.body;
+        if (!full_name || !email) {
+            return res.status(400).json({ error: "Full name and email address are required." });
+        }
+        const cleanEmail = email.trim().toLowerCase();
+        const cleanId = (student_id && student_id.trim()) || `STU${Date.now().toString().slice(-6)}`;
+        const cleanPhone = (phone && phone.trim()) || '+233240000000';
+
+        const existing = await db.get(`SELECT id FROM users WHERE LOWER(email) = ? OR student_id = ?`, [cleanEmail, cleanId]);
+        if (existing) {
+            return res.status(409).json({ error: "An account with this email or student ID already exists." });
+        }
+
+        const result = await db.run(
+            `INSERT INTO users (student_id, full_name, email, phone, role) VALUES (?, ?, ?, ?, 'STUDENT')`,
+            [cleanId, full_name.trim(), cleanEmail, cleanPhone]
+        );
+        const created = await db.get(`SELECT id, student_id, full_name, email, phone, role FROM users WHERE id = ?`, [result.lastID]);
+        res.status(201).json(created);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 // List all rooms (Read) - auto-releases expired 15-minute locks
 app.get('/api/rooms', async (req, res) => {
     try {
