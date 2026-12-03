@@ -99,13 +99,18 @@
         </div>
     </div>
 
-    <!-- Student Dashboard Page (Matches Student Portal Design) -->
+    <!-- Student Dashboard Page (Matches HostelConnect Student Portal) -->
     <div id="studentPage" class="hidden">
         <header class="bg-white border-b border-gray-200 shadow-sm">
-            <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
-                <div class="flex items-center gap-3">
-                    <span class="text-xl font-bold text-gray-900">Hostel<span class="text-blue-600">Ease.</span></span>
-                    <span id="studentHeaderBadge" class="student-badge">STUDENT ACCOUNT</span>
+            <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
+                <div class="flex items-center gap-4 flex-wrap">
+                    <span class="text-xl font-bold text-gray-900 cursor-pointer" onclick="showStudentTab('home')">Hostel<span class="text-blue-600">Ease.</span></span>
+                    <nav class="flex items-center gap-3 text-xs font-semibold text-gray-600">
+                        <button onclick="showStudentTab('home')" class="hover:text-blue-600">Dashboard</button>
+                        <button onclick="showStudentTab('explore')" class="hover:text-blue-600">Explore Hostels</button>
+                        <button onclick="showStudentTab('bookings')" class="hover:text-blue-600">My Bookings</button>
+                        <button onclick="showStudentTab('payments')" class="hover:text-blue-600">Payment History</button>
+                    </nav>
                 </div>
                 <div class="flex items-center gap-2">
                     <button onclick="openAddModal()" class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center gap-1">
@@ -152,10 +157,13 @@
             </div>
 
             <!-- Student Dynamic Content Panels -->
-            <div id="studentExploreSection" class="mt-6">
+            <div id="studentExploreSection" class="mt-6 hidden">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-lg font-bold text-gray-800">Available Hostel Rooms</h3>
-                    <button onclick="loadRooms()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs px-3 py-1.5 rounded-lg font-medium">🔄 Refresh</button>
+                    <div class="flex gap-2">
+                        <button onclick="openAddModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs px-3 py-1.5 rounded-lg font-semibold">➕ Add Room</button>
+                        <button onclick="loadRooms()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs px-3 py-1.5 rounded-lg font-medium">🔄 Refresh</button>
+                    </div>
                 </div>
                 <div id="studentRoomContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
@@ -680,7 +688,7 @@
             } else if (tab === 'payments') {
                 if (pay) pay.classList.remove('hidden');
                 loadStudentPayments();
-            } else {
+            } else if (tab === 'explore') {
                 if (exp) exp.classList.remove('hidden');
                 loadRooms();
             }
