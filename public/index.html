@@ -75,6 +75,7 @@
                             <label for="regAccountType" class="auth-label">Account Type</label>
                             <select id="regAccountType" class="auth-input">
                                 <option value="STUDENT" selected>Student</option>
+                                <option value="ADMIN">Admin</option>
                             </select>
                         </div>
                         <div class="auth-row-2 mb-4">
@@ -1145,7 +1146,8 @@
                 const payload = {
                     full_name: document.getElementById('regName').value.trim(),
                     email: document.getElementById('regEmail').value.trim(),
-                    phone: document.getElementById('regPhone').value.trim()
+                    phone: document.getElementById('regPhone').value.trim(),
+                    role: document.getElementById('regAccountType').value || 'STUDENT'
                 };
                 const res = await fetch('/api/users/register', {
                     method: 'POST',
@@ -1162,7 +1164,7 @@
                 }
                 allUsers.push(data);
                 currentUser = data;
-                activePortal = 'student';
+                activePortal = isUserAdmin(data) ? 'hub' : 'student';
                 localStorage.setItem('hostelease_current_user', JSON.stringify(currentUser));
                 renderAuthUI();
             } catch (err) {

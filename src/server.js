@@ -37,16 +37,17 @@ app.get('/api/users', async (req, res) => {
     }
 });
 
-// Register a new student account
+// Register a new student or admin account
 app.post('/api/users/register', async (req, res) => {
     try {
-        const { full_name, student_id, email, phone } = req.body;
+        const { full_name, student_id, email, phone, role } = req.body;
         if (!full_name || !email) {
             return res.status(400).json({ error: "Full name and email address are required." });
         }
         const cleanEmail = email.trim().toLowerCase();
         const cleanId = (student_id && student_id.trim()) || `STU${Date.now().toString().slice(-6)}`;
         const cleanPhone = (phone && phone.trim()) || '+233240000000';
+        const cleanRole = (role === 'ADMIN' || role === 'STUDENT') ? role : 'STUDENT';
 
         const existing = await db.get(`SELECT id FROM users WHERE LOWER(email) = ? OR student_id = ?`, [cleanEmail, cleanId]);
         if (existing) {
@@ -54,8 +55,8 @@ app.post('/api/users/register', async (req, res) => {
         }
 
         const result = await db.run(
-            `INSERT INTO users (student_id, full_name, email, phone, role) VALUES (?, ?, ?, ?, 'STUDENT')`,
-            [cleanId, full_name.trim(), cleanEmail, cleanPhone]
+            `INSERT INTO users (student_id, full_name, email, phone, role) VALUES (?, ?, ?, ?, ?)`,
+            [cleanId, full_name.trim(), cleanEmail, cleanPhone, cleanRole]
         );
         const created = await db.get(`SELECT id, student_id, full_name, email, phone, role FROM users WHERE id = ?`, [result.lastID]);
         res.status(201).json(created);
