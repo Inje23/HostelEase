@@ -279,6 +279,64 @@ app.get('/api/payments/my/:userId', async (req, res) => {
     }
 });
 
+// Student Hostel Inspection & Porter Appointment Booking
+app.get('/api/appointments/my/:userId', async (req, res) => {
+    try {
+        const rows = await db.all(`
+            SELECT a.*, h.name as hostel_name, h.campus_location
+            FROM appointments a
+            JOIN hostels h ON a.hostel_id = h.id
+            WHERE a.user_id = ?
+            ORDER BY a.created_at DESC
+        `, [req.params.userId]);
+        res.json(rows);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.post('/api/appointments', async (req, res) => {
+    try {
+        const { userId, hostelId, appointmentDate, timeSlot, purpose } = req.body;
+        if (!userId || !hostelId || !appointmentDate || !timeSlot || !purpose) {
+            return res.status(400).json({ error: "Hostel, date, time slot, and purpose are required." });
+        }
+
+        const result = await db.run(
+            `INSERT INTO appointments (user_id, hostel_id, appointment_date, time_slot, purpose, status) VALUES (?, ?, ?, ?, ?, 'SCHEDULED')`,
+            [userId, hostelId, appointmentDate, timeSlot, purpose.trim()]
+        );
+
+        const created = await db.get(`
+            SELECT a.*, h.name as hostel_name, h.campus_location
+            FROM appointments a
+            JOIN hostels h ON a.hostel_id = h.id
+            WHERE a.id = ?
+        `, [result.lastID]);
+
+        const student = await db.get(`SELECT full_name, email, phone FROM users WHERE id = ?`, [userId]);
+        const adminEmail = process.env.ADMIN_EMAIL || 'ramoako300@gmail.com';
+        const adminPhones = [...new Set([process.env.ADMIN_PHONE || '+233551430412', process.env.ADMIN_PHONE_ALT].filter(Boolean))];
+
+        emailService.sendEmail({
+            to: adminEmail,
+            subject: `[HostelEase Admin Alert] New Appointment Scheduled (${created.hostel_name})`,
+            text: `New hostel appointment booked:\nStudent: ${student ? student.full_name : 'Student'} (${student ? student.email : ''})\nHostel: ${created.hostel_name}\nDate: ${appointmentDate} at ${timeSlot}\nPurpose: ${purpose}`
+        }).catch(() => {});
+
+        for (const p of adminPhones) {
+            smsService.sendSMS(
+                p,
+                `HostelEase ADMIN: Appointment booked by ${student ? student.full_name : 'Student'} for ${created.hostel_name} on ${appointmentDate} (${timeSlot}) - ${purpose}.`
+            ).catch(() => {});
+        }
+
+        res.status(201).json(created);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
 // Notification gateway status & Admin alert test
 app.get('/api/notifications/status', (req, res) => {
     res.json({

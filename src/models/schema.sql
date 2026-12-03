@@ -48,12 +48,26 @@ CREATE TABLE IF NOT EXISTS payments (
     FOREIGN KEY(booking_id) REFERENCES bookings(id)
 );
 
--- Performance & Relational Integrity Indexes (Osei Sarfo Raphael - 5240101411 - Unit 6)
+CREATE TABLE IF NOT EXISTS appointments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    hostel_id INTEGER NOT NULL,
+    appointment_date VARCHAR(20) NOT NULL,
+    time_slot VARCHAR(30) NOT NULL,
+    purpose VARCHAR(150) NOT NULL,
+    status VARCHAR(20) DEFAULT 'SCHEDULED',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(id),
+    FOREIGN KEY(hostel_id) REFERENCES hostels(id)
+);
+
+-- Performance & Relational Integrity Indexes
 CREATE INDEX IF NOT EXISTS idx_rooms_hostel ON rooms(hostel_id);
 CREATE INDEX IF NOT EXISTS idx_rooms_status ON rooms(status);
 CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings(user_id);
 CREATE INDEX IF NOT EXISTS idx_bookings_room ON bookings(room_id);
 CREATE INDEX IF NOT EXISTS idx_bookings_reference ON bookings(reference);
 CREATE INDEX IF NOT EXISTS idx_payments_reference ON payments(reference);
+CREATE INDEX IF NOT EXISTS idx_appointments_user ON appointments(user_id);
 
 

@@ -148,6 +148,7 @@
                         <button onclick="showStudentTab('home')" class="hover:text-blue-600">Dashboard</button>
                         <button onclick="showStudentTab('explore')" class="hover:text-blue-600">Explore Hostels</button>
                         <button onclick="showStudentTab('bookings')" class="hover:text-blue-600">My Bookings</button>
+                        <button onclick="showStudentTab('appointments')" class="hover:text-blue-600">Appointments</button>
                         <button onclick="showStudentTab('payments')" class="hover:text-blue-600">Payment History</button>
                     </nav>
                 </div>
@@ -195,6 +196,14 @@
                             <h3 class="text-base font-bold text-gray-900 mb-1">Payment History</h3>
                             <p class="text-xs text-gray-500 mb-4">View your payment records and check the status of your hostel payments.</p>
                             <button onclick="showStudentTab('payments')" class="text-xs font-bold text-blue-600 hover:underline">View Payments &rarr;</button>
+                        </div>
+                    </div>
+                    <div class="hex-wrap">
+                        <div class="student-action-card">
+                            <div class="student-icon-box bg-yellow-100 text-yellow-800">🗓️</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-1">Book Appointment</h3>
+                            <p class="text-xs text-gray-500 mb-4">Schedule a hostel room inspection, porter visit, or accommodation inquiry.</p>
+                            <button onclick="showStudentTab('appointments')" class="text-xs font-bold text-blue-600 hover:underline">Book Appointment &rarr;</button>
                         </div>
                     </div>
                 </div>
@@ -291,6 +300,56 @@
                     <h3 class="text-base font-bold text-gray-800 mb-3">Transaction Records</h3>
                     <div id="studentPaymentsList" class="text-xs text-gray-600">Loading your payment history...</div>
                 </div>
+            </div>
+
+            <!-- Book Hostel Appointment Section -->
+            <div id="studentAppointmentsSection" class="hidden">
+                <div class="flex justify-between items-center mb-5">
+                    <div>
+                        <span class="student-badge hex-badge mb-2">PORTER &amp; INSPECTION VISITS</span>
+                        <h2 class="text-2xl font-bold text-gray-900">Book Appointment</h2>
+                        <p class="text-xs text-gray-500 mt-1">Schedule a campus hostel visit, room inspection, or key pickup with hall staff.</p>
+                    </div>
+                    <button onclick="showStudentTab('home')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-3 py-2 rounded-lg font-semibold">&larr; Back to Dashboard</button>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm mb-6">
+                    <h3 class="text-base font-bold text-gray-800 mb-3">Schedule New Appointment</h3>
+                    <form onsubmit="bookAppointment(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="apptHostel" class="block text-xs font-semibold text-gray-700 uppercase mb-1">Hostel</label>
+                            <select id="apptHostel" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+                        </div>
+                        <div>
+                            <label for="apptDate" class="block text-xs font-semibold text-gray-700 uppercase mb-1">Preferred Date</label>
+                            <input type="date" id="apptDate" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                        </div>
+                        <div>
+                            <label for="apptTime" class="block text-xs font-semibold text-gray-700 uppercase mb-1">Time Slot</label>
+                            <select id="apptTime" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                <option value="09:00 AM - 10:00 AM">09:00 AM - 10:00 AM</option>
+                                <option value="11:00 AM - 12:00 PM">11:00 AM - 12:00 PM</option>
+                                <option value="02:00 PM - 03:00 PM">02:00 PM - 03:00 PM</option>
+                                <option value="04:00 PM - 05:00 PM">04:00 PM - 05:00 PM</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="apptPurpose" class="block text-xs font-semibold text-gray-700 uppercase mb-1">Purpose</label>
+                            <select id="apptPurpose" required class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                                <option value="Room Inspection">Room Inspection</option>
+                                <option value="Key Collection">Key Collection</option>
+                                <option value="Porter Desk Inquiry">Porter Desk Inquiry</option>
+                                <option value="Payment Verification">Payment Verification</option>
+                            </select>
+                        </div>
+                        <div class="col-span-3 flex justify-end">
+                            <button type="submit" id="apptBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-5 py-2.5 rounded-lg transition">📅 Confirm Appointment</button>
+                        </div>
+                    </form>
+                </div>
+
+                <h3 class="text-base font-bold text-gray-800 mb-3">My Scheduled Appointments</h3>
+                <div id="studentAppointmentsList" class="text-xs text-gray-600">Loading your appointments...</div>
             </div>
 
             <p class="text-center text-xs text-gray-400 mt-8">&copy; 2026 HostelEase. Connecting Students to Their Ideal Accommodation.</p>
@@ -508,10 +567,13 @@
             try {
                 const res = await fetch('/api/hostels');
                 allHostels = await res.json();
-                const select = document.getElementById('formHostel');
-                select.innerHTML = allHostels.map(h => `
+                const htmlOpts = allHostels.map(h => `
                     <option value="${h.id}">${h.name} (${h.campus_location} - ${h.gender_type})</option>
                 `).join('');
+                const select = document.getElementById('formHostel');
+                const apptSelect = document.getElementById('apptHostel');
+                if (select) select.innerHTML = htmlOpts;
+                if (apptSelect) apptSelect.innerHTML = htmlOpts;
             } catch (err) {
                 console.error("Failed to load hostels:", err);
             }
@@ -837,10 +899,12 @@
             const exp = document.getElementById('studentExploreSection');
             const bks = document.getElementById('studentBookingsSection');
             const pay = document.getElementById('studentPaymentsSection');
+            const appt = document.getElementById('studentAppointmentsSection');
             if (home) home.classList.add('hidden');
             if (exp) exp.classList.add('hidden');
             if (bks) bks.classList.add('hidden');
             if (pay) pay.classList.add('hidden');
+            if (appt) appt.classList.add('hidden');
 
             if (tab === 'bookings') {
                 if (bks) bks.classList.remove('hidden');
@@ -848,11 +912,75 @@
             } else if (tab === 'payments') {
                 if (pay) pay.classList.remove('hidden');
                 loadStudentPayments();
+            } else if (tab === 'appointments') {
+                if (appt) appt.classList.remove('hidden');
+                loadStudentAppointments();
             } else if (tab === 'explore') {
                 if (exp) exp.classList.remove('hidden');
                 loadRooms();
             } else {
                 if (home) home.classList.remove('hidden');
+            }
+        }
+
+        async function bookAppointment(event) {
+            event.preventDefault();
+            if (!currentUser) return alert('Please sign in first.');
+            const btn = document.getElementById('apptBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.innerText = 'Booking...';
+            }
+            try {
+                const payload = {
+                    userId: currentUser.id,
+                    hostelId: parseInt(document.getElementById('apptHostel').value),
+                    appointmentDate: document.getElementById('apptDate').value,
+                    timeSlot: document.getElementById('apptTime').value,
+                    purpose: document.getElementById('apptPurpose').value
+                };
+                const res = await fetch('/api/appointments', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+                if (!res.ok) return alert(data.error || 'Could not schedule appointment.');
+                alert(`Appointment Scheduled!\nHostel: ${data.hostel_name}\nDate: ${data.appointment_date} (${data.time_slot})`);
+                loadStudentAppointments();
+            } catch (e) {
+                alert('Appointment error: ' + e.message);
+            } finally {
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerText = '📅 Confirm Appointment';
+                }
+            }
+        }
+
+        async function loadStudentAppointments() {
+            const el = document.getElementById('studentAppointmentsList');
+            if (!el || !currentUser) return;
+            try {
+                const res = await fetch(`/api/appointments/my/${currentUser.id}`);
+                const items = await res.json();
+                if (!items || items.length === 0) {
+                    el.innerHTML = '<div class="bg-white border border-gray-200 rounded-xl p-8 text-center text-gray-400">No scheduled appointments yet. Use the form above to book one.</div>';
+                    return;
+                }
+                el.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">' + items.map(a => `
+                    <div class="hex-wrap">
+                        <div class="hex-room-card">
+                            <span class="student-badge hex-badge mb-2">${a.status}</span>
+                            <h4 class="font-bold text-base text-gray-900">${a.hostel_name}</h4>
+                            <p class="text-xs text-gray-500 mt-1">${a.purpose}</p>
+                            <p class="text-sm font-bold text-blue-700 mt-3">${a.appointment_date}</p>
+                            <p class="text-xs text-gray-600 mt-1">${a.time_slot}</p>
+                        </div>
+                    </div>
+                `).join('') + '</div>';
+            } catch (e) {
+                el.innerHTML = '<p class="text-red-500">Could not load your appointments.</p>';
             }
         }
 
