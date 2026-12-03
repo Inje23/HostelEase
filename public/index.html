@@ -119,7 +119,7 @@
             <div class="pent-grid">
                 <div class="pent-wrap" onclick="switchPortal('admin')">
                     <div class="pent-card">
-                        <div class="student-icon-box bg-blue-50 text-blue-700 text-sm font-bold">AD</div>
+                        <div class="student-icon-box bg-blue-50 text-blue-700">🛡️</div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2">Admin Page</h3>
                         <p class="text-xs text-gray-500 mb-4">Manage rooms (+ Add, Edit, Delete), view Paystack transactions, and monitor Email &amp; SMS alerts.</p>
                         <span class="text-xs font-bold text-blue-700">Open Admin Page &rarr;</span>
@@ -128,7 +128,7 @@
 
                 <div class="pent-wrap" onclick="switchPortal('student')">
                     <div class="pent-card">
-                        <div class="student-icon-box bg-green-50 text-green-700 text-sm font-bold">ST</div>
+                        <div class="student-icon-box bg-green-50 text-green-700">🎓</div>
                         <h3 class="text-xl font-bold text-gray-900 mb-2">Student Page</h3>
                         <p class="text-xs text-gray-500 mb-4">Explore student hostels, lock and reserve beds, pay via Paystack, and view bookings &amp; payment history.</p>
                         <span class="text-xs font-bold text-green-700">Open Student Page &rarr;</span>
@@ -175,7 +175,7 @@
                 <div class="student-cards-grid">
                     <div class="hex-wrap">
                         <div class="student-action-card">
-                            <div class="student-icon-box bg-blue-50 text-blue-600 text-sm font-bold">H</div>
+                            <div class="student-icon-box bg-blue-50 text-blue-600">🏠</div>
                             <h3 class="text-base font-bold text-gray-900 mb-1">Explore Hostels</h3>
                             <p class="text-xs text-gray-500 mb-4">Discover available student hostels and find accommodation that suits your needs.</p>
                             <button onclick="showStudentTab('explore')" class="text-xs font-bold text-blue-600 hover:underline">Explore Hostels &rarr;</button>
@@ -183,7 +183,7 @@
                     </div>
                     <div class="hex-wrap">
                         <div class="student-action-card">
-                            <div class="student-icon-box bg-green-50 text-green-600 text-sm font-bold">B</div>
+                            <div class="student-icon-box bg-green-50 text-green-600">📅</div>
                             <h3 class="text-base font-bold text-gray-900 mb-1">My Bookings</h3>
                             <p class="text-xs text-gray-500 mb-4">View your hostel booking records and monitor your accommodation requests.</p>
                             <button onclick="showStudentTab('bookings')" class="text-xs font-bold text-blue-600 hover:underline">View Bookings &rarr;</button>
@@ -191,7 +191,7 @@
                     </div>
                     <div class="hex-wrap">
                         <div class="student-action-card">
-                            <div class="student-icon-box bg-blue-50 text-blue-700 text-sm font-bold">P</div>
+                            <div class="student-icon-box bg-blue-50 text-blue-700">💳</div>
                             <h3 class="text-base font-bold text-gray-900 mb-1">Payment History</h3>
                             <p class="text-xs text-gray-500 mb-4">View your payment records and check the status of your hostel payments.</p>
                             <button onclick="showStudentTab('payments')" class="text-xs font-bold text-blue-600 hover:underline">View Payments &rarr;</button>
@@ -266,14 +266,14 @@
                 <div class="student-cards-grid mb-6">
                     <div class="hex-wrap">
                         <div class="hex-stat-card">
-                            <div class="student-icon-box bg-green-100 text-green-700 text-xs font-bold">OK</div>
+                            <div class="student-icon-box bg-green-100 text-green-700">✓</div>
                             <p class="text-xs text-gray-500">Successful Payments</p>
                             <p id="statPaidTotal" class="text-xl font-bold text-green-700 mt-1">GHS 0.00</p>
                         </div>
                     </div>
                     <div class="hex-wrap">
                         <div class="hex-stat-card">
-                            <div class="student-icon-box bg-yellow-100 text-yellow-800 text-xs font-bold">...</div>
+                            <div class="student-icon-box bg-yellow-100 text-yellow-800">⏳</div>
                             <p class="text-xs text-gray-500">Pending Transactions</p>
                             <p id="statPendingCount" class="text-xl font-bold text-yellow-800 mt-1">0</p>
                         </div>
@@ -302,7 +302,7 @@
     <header class="bg-blue-700 text-white shadow-md">
         <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
             <div>
-                <h1 class="text-2xl font-bold tracking-tight">HostelEase <span class="text-xs bg-blue-900 px-2 py-0.5 rounded ml-1">ADMIN PAGE</span></h1>
+                <h1 class="text-2xl font-bold tracking-tight">🏢 HostelEase <span class="text-xs bg-blue-900 px-2 py-0.5 rounded ml-1">ADMIN PAGE</span></h1>
                 <p class="text-xs text-blue-200">Admin Inventory, Paystack &amp; Notification Control</p>
             </div>
             <div class="flex items-center gap-3">
@@ -310,7 +310,7 @@
                     &larr; Portals
                 </button>
                 <button onclick="openAddModal()" class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center gap-1">
-                    + Add Room
+                    <span>➕</span> Add Room
                 </button>
                 <div id="authContainer" class="flex items-center gap-2">
                     <!-- Session / Sign In Controls -->
@@ -327,7 +327,7 @@
             </div>
             <div class="flex gap-2">
                 <button onclick="loadRooms()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-sm px-4 py-2 rounded-lg font-medium transition">
-                    Refresh List
+                    🔄 Refresh List
                 </button>
             </div>
         </div>
@@ -342,7 +342,7 @@
                     <div class="oct-card">
                         <div>
                             <div class="flex justify-between items-center mb-3">
-                                <h3 class="text-base font-bold text-gray-800">Paystack Transactions</h3>
+                                <h3 class="text-base font-bold text-gray-800">💳 Paystack Transactions</h3>
                                 <button onclick="loadPayments()" class="text-xs text-blue-600 font-semibold">Refresh</button>
                             </div>
                             <div id="paymentsList" class="text-xs text-gray-600">Loading transactions...</div>
@@ -354,7 +354,7 @@
                     <div class="oct-card">
                         <div>
                             <div class="flex justify-between items-center mb-3">
-                                <h3 class="text-base font-bold text-gray-800">Admin Email &amp; SMS Alerts</h3>
+                                <h3 class="text-base font-bold text-gray-800">📩 Admin Email &amp; SMS Alerts</h3>
                                 <button onclick="loadNotifications()" class="text-xs text-blue-600 font-semibold">Refresh</button>
                             </div>
                             <div id="notificationsList" class="text-xs text-gray-600">Loading alerts...</div>
@@ -370,7 +370,7 @@
         <div id="receiptModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
             <div class="bg-white rounded-xl shadow-xl p-6 max-w-md w-full mx-4">
                 <div class="flex justify-between items-center mb-3">
-                    <h3 class="text-lg font-bold text-green-700">Paystack Payment Confirmed</h3>
+                    <h3 class="text-lg font-bold text-green-700">✅ Paystack Payment Confirmed</h3>
                     <button onclick="closeReceiptModal()" class="text-gray-400 hover:text-gray-600 text-xl font-bold">&times;</button>
                 </div>
                 <div id="receiptDetails" class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-xs text-gray-700 mb-4"></div>
@@ -538,15 +538,15 @@
                         <button onclick="reserveRoom(${r.id})" ${r.status !== 'AVAILABLE' ? 'disabled' : ''} class="w-full py-2 px-4 rounded-lg font-medium text-sm transition ${
                             r.status === 'AVAILABLE' ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm' : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                         }">
-                            ${r.status === 'AVAILABLE' ? 'Lock & Reserve Bed' : (r.status === 'LOCKED' ? 'Reserved (Pending Payment)' : 'Occupied')}
+                            ${r.status === 'AVAILABLE' ? '🔒 Lock & Reserve Bed' : (r.status === 'LOCKED' ? '⏳ Reserved (Pending Payment)' : '🚫 Occupied')}
                         </button>
                         ${isAdminView ? `
                         <div class="flex gap-2 mt-2">
                             <button onclick="openEditModal(${r.id})" class="flex-1 text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-1.5 rounded-md transition flex items-center justify-center gap-1">
-                                Edit
+                                <span>✏️</span> Edit
                             </button>
                             <button onclick="deleteRoom(${r.id}, '${r.room_number}')" class="flex-1 text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold py-1.5 rounded-md transition flex items-center justify-center gap-1">
-                                Delete
+                                <span>🗑️</span> Delete
                             </button>
                         </div>` : ''}
                     </div>
@@ -615,7 +615,7 @@
         // ==================== CRUD OPERATIONS ====================
 
         function openAddModal() {
-            document.getElementById('formModalTitle').innerText = 'Add New Room';
+            document.getElementById('formModalTitle').innerText = '➕ Add New Room';
             document.getElementById('roomId').value = '';
             document.getElementById('formRoomNumber').value = '';
             document.getElementById('formPrice').value = '';
@@ -628,7 +628,7 @@
             const room = allRooms.find(r => r.id === id);
             if (!room) return;
 
-            document.getElementById('formModalTitle').innerText = `Edit Room: ${room.room_number}`;
+            document.getElementById('formModalTitle').innerText = `✏️ Edit Room: ${room.room_number}`;
             document.getElementById('roomId').value = room.id;
             document.getElementById('formHostel').value = room.hostel_id;
             document.getElementById('formRoomNumber').value = room.room_number;
@@ -815,7 +815,7 @@
                             <span class="font-medium">${currentUser.full_name} (${currentUser.student_id})</span>
                         </div>
                         <button onclick="handleSignOut()" class="bg-blue-800 hover:bg-red-600 text-white text-xs font-semibold px-3 py-1.5 rounded-lg border border-blue-600 transition flex items-center gap-1">
-                            Sign Out
+                            <span>🚪</span> Sign Out
                         </button>
                     `;
                 }
@@ -864,7 +864,7 @@
                 if (!items || items.length === 0) {
                     el.innerHTML = `
                         <div class="bg-white border border-gray-200 rounded-xl p-10 text-center shadow-sm">
-                            <div class="student-icon-box bg-blue-50 text-blue-600 text-sm font-bold">H</div>
+                            <div class="student-icon-box bg-blue-50 text-blue-600">🏠</div>
                             <h3 class="text-base font-bold text-gray-900 mb-1">No Bookings Yet</h3>
                             <p class="text-xs text-gray-500 mb-4">You haven't made any hostel reservations. Start exploring available hostels and find your accommodation.</p>
                             <button onclick="showStudentTab('explore')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Explore Hostels</button>
@@ -1273,7 +1273,7 @@
                 el.innerHTML = items.slice(0, 6).map(n => `
                     <div class="py-2 border-b border-gray-100">
                         <div class="flex justify-between items-center">
-                            <span class="font-bold text-gray-800">${n.type === 'EMAIL' ? 'EMAIL' : 'SMS'} &rarr; ${n.to}</span>
+                            <span class="font-bold text-gray-800">${n.type === 'EMAIL' ? '📧 EMAIL' : '📱 SMS'} → ${n.to}</span>
                             <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 font-mono">${n.mode}</span>
                         </div>
                         <p class="text-gray-500 mt-1">${n.subject}: ${n.summary.slice(0, 90)}${n.summary.length > 90 ? '...' : ''}</p>
