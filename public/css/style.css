@@ -465,27 +465,62 @@ button, [type='button'], [type='reset'], [type='submit'] {
     }
 }
 
-.student-action-card {
-    background-color: #ffffff;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.75rem;
-    padding: 1.5rem;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
-    transition: box-shadow 150ms ease, transform 150ms ease;
+.hex-wrap {
+    filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.08));
+    transition: transform 160ms ease, filter 160ms ease;
 }
 
-.student-action-card:hover {
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-    transform: translateY(-1px);
+.hex-wrap:hover {
+    transform: translateY(-3px);
+    filter: drop-shadow(0 8px 18px rgba(29, 78, 216, 0.14));
+}
+
+.student-action-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    clip-path: polygon(50% 0%, 100% 10%, 100% 90%, 50% 100%, 0% 90%, 0% 10%);
+    padding: 2.75rem 1.75rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 17.5rem;
 }
 
 .student-icon-box {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.6rem;
+    width: 3.5rem;
+    height: 3.85rem;
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.25rem;
-    margin-bottom: 1rem;
+    font-size: 1.4rem;
+    margin: 0 auto 1rem;
+}
+
+.hex-room-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    clip-path: polygon(50% 0%, 100% 7%, 100% 93%, 50% 100%, 0% 93%, 0% 7%);
+    padding: 2.35rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.hex-stat-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    clip-path: polygon(50% 0%, 100% 12%, 100% 88%, 50% 100%, 0% 88%, 0% 12%);
+    padding: 2.25rem 1.5rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.hex-badge {
+    clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0% 50%);
+    padding: 0.35rem 1.15rem;
+    display: inline-block;
 }

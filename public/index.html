@@ -128,56 +128,132 @@
         </header>
 
         <main class="max-w-6xl mx-auto px-4 py-8">
-            <div class="mb-6">
-                <h2 class="text-2xl font-bold text-gray-900 mb-1">Welcome to your Dashboard</h2>
-                <p class="text-sm text-gray-500 mb-3">Manage your accommodation activities and access your HostelEase services.</p>
-                <span class="student-badge">STUDENT ACCOUNT</span>
-            </div>
+            <!-- Student Home Overview (Hexagonal Cards) -->
+            <div id="studentHomeSection">
+                <div class="mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-1">Welcome to your Dashboard</h2>
+                    <p class="text-sm text-gray-500 mb-3">Manage your accommodation activities and access your HostelEase services.</p>
+                    <span class="student-badge hex-badge">STUDENT ACCOUNT</span>
+                </div>
 
-            <!-- 3 Student Action Cards -->
-            <div class="student-cards-grid">
-                <div class="student-action-card">
-                    <div class="student-icon-box bg-blue-50 text-blue-600">🏠</div>
-                    <h3 class="text-base font-bold text-gray-900 mb-1">Explore Hostels</h3>
-                    <p class="text-xs text-gray-500 mb-4">Discover available student hostels and find accommodation that suits your needs.</p>
-                    <button onclick="showStudentTab('explore')" class="text-xs font-bold text-blue-600 hover:underline">Explore Hostels &rarr;</button>
-                </div>
-                <div class="student-action-card">
-                    <div class="student-icon-box bg-green-50 text-green-600">📅</div>
-                    <h3 class="text-base font-bold text-gray-900 mb-1">My Bookings</h3>
-                    <p class="text-xs text-gray-500 mb-4">View your hostel booking records and monitor your accommodation requests.</p>
-                    <button onclick="showStudentTab('bookings')" class="text-xs font-bold text-blue-600 hover:underline">View Bookings &rarr;</button>
-                </div>
-                <div class="student-action-card">
-                    <div class="student-icon-box bg-blue-50 text-blue-700">💳</div>
-                    <h3 class="text-base font-bold text-gray-900 mb-1">Payment History</h3>
-                    <p class="text-xs text-gray-500 mb-4">View your payment records and check the status of your hostel payments.</p>
-                    <button onclick="showStudentTab('payments')" class="text-xs font-bold text-blue-600 hover:underline">View Payments &rarr;</button>
-                </div>
-            </div>
-
-            <!-- Student Dynamic Content Panels -->
-            <div id="studentExploreSection" class="mt-6 hidden">
-                <div class="flex justify-between items-center mb-4">
-                    <h3 class="text-lg font-bold text-gray-800">Available Hostel Rooms</h3>
-                    <div class="flex gap-2">
-                        <button onclick="openAddModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs px-3 py-1.5 rounded-lg font-semibold">➕ Add Room</button>
-                        <button onclick="loadRooms()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs px-3 py-1.5 rounded-lg font-medium">🔄 Refresh</button>
+                <div class="student-cards-grid">
+                    <div class="hex-wrap">
+                        <div class="student-action-card">
+                            <div class="student-icon-box bg-blue-50 text-blue-600">🏠</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-1">Explore Hostels</h3>
+                            <p class="text-xs text-gray-500 mb-4">Discover available student hostels and find accommodation that suits your needs.</p>
+                            <button onclick="showStudentTab('explore')" class="text-xs font-bold text-blue-600 hover:underline">Explore Hostels &rarr;</button>
+                        </div>
                     </div>
+                    <div class="hex-wrap">
+                        <div class="student-action-card">
+                            <div class="student-icon-box bg-green-50 text-green-600">📅</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-1">My Bookings</h3>
+                            <p class="text-xs text-gray-500 mb-4">View your hostel booking records and monitor your accommodation requests.</p>
+                            <button onclick="showStudentTab('bookings')" class="text-xs font-bold text-blue-600 hover:underline">View Bookings &rarr;</button>
+                        </div>
+                    </div>
+                    <div class="hex-wrap">
+                        <div class="student-action-card">
+                            <div class="student-icon-box bg-blue-50 text-blue-700">💳</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-1">Payment History</h3>
+                            <p class="text-xs text-gray-500 mb-4">View your payment records and check the status of your hostel payments.</p>
+                            <button onclick="showStudentTab('payments')" class="text-xs font-bold text-blue-600 hover:underline">View Payments &rarr;</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Explore Student Hostels (Images 2 & 3, Hexagonal Cards) -->
+            <div id="studentExploreSection" class="hidden">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
+                    <div>
+                        <span class="student-badge hex-badge mb-2">ACCOMMODATION DISCOVERY</span>
+                        <h2 class="text-2xl font-bold text-gray-900">Explore Student Hostels</h2>
+                        <p class="text-xs text-gray-500 mt-1">Discover accommodation options, compare hostel prices and find a place that suits your university lifestyle.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showStudentTab('home')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-3 py-2 rounded-lg font-semibold">&larr; Home</button>
+                        <button onclick="openAddModal()" class="bg-green-500 hover:bg-green-600 text-white text-xs px-3 py-2 rounded-lg font-bold">➕ Add Room</button>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Bar -->
+                <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-sm mb-6">
+                    <p class="text-xs font-bold text-gray-700 mb-2">Find Your Ideal Accommodation</p>
+                    <div class="flex flex-col md:flex-row gap-3">
+                        <input type="text" id="studentSearchInput" oninput="filterStudentRooms()" placeholder="Search hostel name, location or room..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <select id="studentLocationFilter" onchange="filterStudentRooms()" class="border border-gray-300 rounded-lg px-3 py-2 text-xs bg-white text-gray-700">
+                            <option value="">All Campuses</option>
+                            <option value="Main Campus">Main Campus</option>
+                            <option value="Upper Hill">Upper Hill</option>
+                            <option value="Lower Campus">Lower Campus</option>
+                        </select>
+                        <button onclick="filterStudentRooms()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg transition">Search Hostels &rarr;</button>
+                    </div>
+                </div>
+
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-base font-bold text-gray-800">Available Hostels</h3>
+                    <span id="studentRoomsCount" class="student-badge hex-badge">0 Rooms Found</span>
                 </div>
                 <div id="studentRoomContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
 
-            <div id="studentBookingsSection" class="mt-6 hidden">
-                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-                    <h3 class="text-lg font-bold text-gray-800 mb-3">My Bookings</h3>
-                    <div id="studentBookingsList" class="text-xs text-gray-600">Loading your bookings...</div>
+            <!-- My Bookings Section (Image 4) -->
+            <div id="studentBookingsSection" class="hidden">
+                <div class="flex justify-between items-center mb-5">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">My Bookings</h2>
+                        <p class="text-xs text-gray-500 mt-1">Manage your hostel reservations and monitor your payment status.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showStudentTab('home')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-3 py-2 rounded-lg font-semibold">&larr; Back to Dashboard</button>
+                        <button onclick="showStudentTab('payments')" class="bg-blue-700 hover:bg-blue-800 text-white text-xs px-3 py-2 rounded-lg font-bold">Payment History</button>
+                    </div>
                 </div>
+                <div id="studentBookingsList" class="text-xs text-gray-600">Loading your bookings...</div>
             </div>
 
-            <div id="studentPaymentsSection" class="mt-6 hidden">
+            <!-- Payment History Section (Image 5, Hexagonal Stat Cards) -->
+            <div id="studentPaymentsSection" class="hidden">
+                <div class="flex justify-between items-center mb-5">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Payment History</h2>
+                        <p class="text-xs text-gray-500 mt-1">Monitor your transactions, review payment records and manage outstanding payments.</p>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="showStudentTab('home')" class="bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs px-3 py-2 rounded-lg font-semibold">&larr; Home</button>
+                        <button onclick="showStudentTab('bookings')" class="bg-blue-700 hover:bg-blue-800 text-white text-xs px-3 py-2 rounded-lg font-bold">My Bookings</button>
+                    </div>
+                </div>
+
+                <div class="student-cards-grid mb-6">
+                    <div class="hex-wrap">
+                        <div class="hex-stat-card">
+                            <div class="student-icon-box bg-green-100 text-green-700">✓</div>
+                            <p class="text-xs text-gray-500">Successful Payments</p>
+                            <p id="statPaidTotal" class="text-xl font-bold text-green-700 mt-1">GHS 0.00</p>
+                        </div>
+                    </div>
+                    <div class="hex-wrap">
+                        <div class="hex-stat-card">
+                            <div class="student-icon-box bg-yellow-100 text-yellow-800">⏳</div>
+                            <p class="text-xs text-gray-500">Pending Transactions</p>
+                            <p id="statPendingCount" class="text-xl font-bold text-yellow-800 mt-1">0</p>
+                        </div>
+                    </div>
+                    <div class="hex-wrap">
+                        <div class="hex-stat-card">
+                            <div class="student-icon-box bg-red-100 text-red-700">!</div>
+                            <p class="text-xs text-gray-500">Failed / Expired</p>
+                            <p id="statFailedCount" class="text-xl font-bold text-red-600 mt-1">0</p>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
-                    <h3 class="text-lg font-bold text-gray-800 mb-3">Payment History</h3>
+                    <h3 class="text-base font-bold text-gray-800 mb-3">Transaction Records</h3>
                     <div id="studentPaymentsList" class="text-xs text-gray-600">Loading your payment history...</div>
                 </div>
             </div>
@@ -398,22 +474,23 @@
             }
         }
 
-        function renderRoomCard(r, isAdminView) {
-            return `
-                <div class="bg-white border rounded-xl shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
+        function renderRoomCard(r, isAdminView, isHexStudent = false) {
+            const cardClass = isHexStudent ? 'hex-room-card' : 'bg-white border rounded-xl shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between';
+            const inner = `
+                <div class="${cardClass}">
                     <div>
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="font-bold text-lg text-gray-800">${r.hostel_name} - ${r.room_number}</h3>
+                        <div class="${isHexStudent ? 'flex flex-col items-center gap-1 mb-2' : 'flex justify-between items-start mb-2'}">
                             <span class="px-2 py-1 text-xs rounded-full font-semibold ${
                                 r.status === 'AVAILABLE' ? 'bg-green-100 text-green-800' : 
                                 (r.status === 'LOCKED' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')
                             }">${r.status}</span>
+                            <h3 class="font-bold text-lg text-gray-800">${r.hostel_name} - ${r.room_number}</h3>
                         </div>
                         <p class="text-xs text-gray-500">${r.campus_location} • Gender: <span class="font-medium text-gray-700">${r.gender_type}</span> • Capacity: ${r.capacity} bed</p>
                         <p class="text-xl font-bold text-blue-700 mt-3">GHS ${Number(r.price_per_semester).toFixed(2)} <span class="text-xs font-normal text-gray-500">/ semester</span></p>
                     </div>
 
-                    <div class="mt-5 pt-3 border-t border-gray-100">
+                    <div class="mt-4 pt-3 border-t border-gray-100 w-full">
                         <button onclick="reserveRoom(${r.id})" ${r.status !== 'AVAILABLE' ? 'disabled' : ''} class="w-full py-2 px-4 rounded-lg font-medium text-sm transition ${
                             r.status === 'AVAILABLE' ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm' : 'bg-gray-100 text-gray-400 cursor-not-allowed'
                         }">
@@ -431,6 +508,32 @@
                     </div>
                 </div>
             `;
+            return isHexStudent ? `<div class="hex-wrap">${inner}</div>` : inner;
+        }
+
+        function filterStudentRooms() {
+            const studentContainer = document.getElementById('studentRoomContainer');
+            const countBadge = document.getElementById('studentRoomsCount');
+            if (!studentContainer) return;
+
+            const q = ((document.getElementById('studentSearchInput') || {}).value || '').trim().toLowerCase();
+            const loc = ((document.getElementById('studentLocationFilter') || {}).value || '').trim();
+
+            const filtered = allRooms.filter(r => {
+                const matchText = !q ||
+                    (r.hostel_name || '').toLowerCase().includes(q) ||
+                    (r.room_number || '').toLowerCase().includes(q) ||
+                    (r.campus_location || '').toLowerCase().includes(q);
+                const matchLoc = !loc || r.campus_location === loc;
+                return matchText && matchLoc;
+            });
+
+            if (countBadge) countBadge.innerText = `${filtered.length} Room${filtered.length === 1 ? '' : 's'} Found`;
+            if (filtered.length === 0) {
+                studentContainer.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-8">No matching rooms found.</p>';
+                return;
+            }
+            studentContainer.innerHTML = filtered.map(r => renderRoomCard(r, true, true)).join('');
         }
 
         async function loadRooms() {
@@ -457,8 +560,8 @@
                     return;
                 }
 
-                if (adminContainer) adminContainer.innerHTML = allRooms.map(r => renderRoomCard(r, true)).join('');
-                if (studentContainer) studentContainer.innerHTML = allRooms.map(r => renderRoomCard(r, true)).join('');
+                if (adminContainer) adminContainer.innerHTML = allRooms.map(r => renderRoomCard(r, true, false)).join('');
+                filterStudentRooms();
             } catch (err) {
                 if (adminContainer) adminContainer.innerHTML = '<p class="text-red-500 col-span-3 text-center">Failed to load rooms from server.</p>';
                 if (studentContainer) studentContainer.innerHTML = '<p class="text-red-500 col-span-3 text-center">Failed to load rooms from server.</p>';
@@ -675,9 +778,11 @@
         }
 
         function showStudentTab(tab) {
+            const home = document.getElementById('studentHomeSection');
             const exp = document.getElementById('studentExploreSection');
             const bks = document.getElementById('studentBookingsSection');
             const pay = document.getElementById('studentPaymentsSection');
+            if (home) home.classList.add('hidden');
             if (exp) exp.classList.add('hidden');
             if (bks) bks.classList.add('hidden');
             if (pay) pay.classList.add('hidden');
@@ -691,6 +796,8 @@
             } else if (tab === 'explore') {
                 if (exp) exp.classList.remove('hidden');
                 loadRooms();
+            } else {
+                if (home) home.classList.remove('hidden');
             }
         }
 
@@ -701,18 +808,26 @@
                 const res = await fetch(`/api/bookings/my/${currentUser.id}`);
                 const items = await res.json();
                 if (!items || items.length === 0) {
-                    el.innerHTML = '<p class="text-gray-400">You have no hostel bookings yet. Click Explore Hostels to reserve a bed.</p>';
+                    el.innerHTML = `
+                        <div class="bg-white border border-gray-200 rounded-xl p-10 text-center shadow-sm">
+                            <div class="student-icon-box bg-blue-50 text-blue-600">🏠</div>
+                            <h3 class="text-base font-bold text-gray-900 mb-1">No Bookings Yet</h3>
+                            <p class="text-xs text-gray-500 mb-4">You haven't made any hostel reservations. Start exploring available hostels and find your accommodation.</p>
+                            <button onclick="showStudentTab('explore')" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg">Explore Hostels</button>
+                        </div>
+                    `;
                     return;
                 }
-                el.innerHTML = items.map(b => `
-                    <div class="py-2 border-b border-gray-100 flex justify-between items-center">
-                        <div>
-                            <p class="font-bold text-gray-800">${b.hostel_name} - ${b.room_number} (${b.reference})</p>
-                            <p class="text-gray-500">${b.campus_location} • Status: ${b.status}</p>
+                el.innerHTML = '<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">' + items.map(b => `
+                    <div class="hex-wrap">
+                        <div class="hex-room-card">
+                            <span class="student-badge hex-badge mb-2">${b.status}</span>
+                            <h4 class="font-bold text-base text-gray-900">${b.hostel_name} - ${b.room_number}</h4>
+                            <p class="text-xs text-gray-500 mt-1">${b.campus_location} • Ref: ${b.reference}</p>
+                            <p class="text-lg font-bold text-blue-700 mt-3">GHS ${Number(b.price_per_semester).toFixed(2)}</p>
                         </div>
-                        <span class="font-bold text-blue-700">GHS ${Number(b.price_per_semester).toFixed(2)}</span>
                     </div>
-                `).join('');
+                `).join('') + '</div>';
             } catch (e) {
                 el.innerHTML = '<p class="text-red-500">Could not load your bookings.</p>';
             }
@@ -722,10 +837,26 @@
             const el = document.getElementById('studentPaymentsList');
             if (!el || !currentUser) return;
             try {
-                const res = await fetch(`/api/payments/my/${currentUser.id}`);
-                const items = await res.json();
+                const [payRes, bkRes] = await Promise.all([
+                    fetch(`/api/payments/my/${currentUser.id}`),
+                    fetch(`/api/bookings/my/${currentUser.id}`)
+                ]);
+                const items = await payRes.json();
+                const bookings = await bkRes.json();
+
+                const paidTotal = (items || []).reduce((sum, p) => sum + Number(p.amount || 0), 0);
+                const pendingCount = (bookings || []).filter(b => b.status === 'PENDING').length;
+                const failedCount = (bookings || []).filter(b => b.status === 'EXPIRED').length;
+
+                const statPaid = document.getElementById('statPaidTotal');
+                const statPend = document.getElementById('statPendingCount');
+                const statFail = document.getElementById('statFailedCount');
+                if (statPaid) statPaid.innerText = `GHS ${paidTotal.toFixed(2)}`;
+                if (statPend) statPend.innerText = String(pendingCount);
+                if (statFail) statFail.innerText = String(failedCount);
+
                 if (!items || items.length === 0) {
-                    el.innerHTML = '<p class="text-gray-400">No Paystack payments recorded on your account yet.</p>';
+                    el.innerHTML = '<p class="text-gray-400 text-center py-6">No Paystack payment records yet.</p>';
                     return;
                 }
                 el.innerHTML = items.map(p => `
