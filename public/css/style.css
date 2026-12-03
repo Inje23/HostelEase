@@ -466,25 +466,29 @@ button, [type='button'], [type='reset'], [type='submit'] {
 }
 
 .hex-wrap {
-    filter: drop-shadow(0 4px 12px rgba(15, 23, 42, 0.08));
-    transition: transform 160ms ease, filter 160ms ease;
+    filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.08));
+    transition: transform 160ms ease, filter 160ms ease, background-color 160ms ease;
+    background-color: #cbd5e1;
+    padding: 2px;
+    clip-path: polygon(50% 0%, 100% 9%, 100% 91%, 50% 100%, 0% 91%, 0% 9%);
 }
 
 .hex-wrap:hover {
     transform: translateY(-3px);
-    filter: drop-shadow(0 8px 18px rgba(29, 78, 216, 0.14));
+    background-color: #3b82f6;
+    filter: drop-shadow(0 10px 20px rgba(29, 78, 216, 0.16));
 }
 
 .student-action-card {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    clip-path: polygon(50% 0%, 100% 10%, 100% 90%, 50% 100%, 0% 90%, 0% 10%);
-    padding: 2.75rem 1.75rem;
+    clip-path: polygon(50% 0%, 100% 9%, 100% 91%, 50% 100%, 0% 91%, 0% 9%);
+    padding: 2.75rem 1.75rem 3rem;
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 17.5rem;
+    min-height: 18rem;
 }
 
 .student-icon-box {
@@ -500,18 +504,19 @@ button, [type='button'], [type='reset'], [type='submit'] {
 
 .hex-room-card {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    clip-path: polygon(50% 0%, 100% 7%, 100% 93%, 50% 100%, 0% 93%, 0% 7%);
-    padding: 2.35rem 1.5rem;
+    clip-path: polygon(50% 0%, 100% 9%, 100% 91%, 50% 100%, 0% 91%, 0% 9%);
+    padding: 2.75rem 1.5rem 3.25rem;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     text-align: center;
+    height: 100%;
 }
 
 .hex-stat-card {
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    clip-path: polygon(50% 0%, 100% 12%, 100% 88%, 50% 100%, 0% 88%, 0% 12%);
-    padding: 2.25rem 1.5rem;
+    clip-path: polygon(50% 0%, 100% 9%, 100% 91%, 50% 100%, 0% 91%, 0% 9%);
+    padding: 2.5rem 1.5rem 2.75rem;
     text-align: center;
     display: flex;
     flex-direction: column;
