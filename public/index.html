@@ -13,17 +13,18 @@
         <div class="auth-hero">
             <div class="auth-brand">Hostel<span class="auth-brand-accent">Ease.</span></div>
             <div class="auth-hero-content">
-                <h2 class="auth-hero-title">Your next home is just a few clicks away.</h2>
-                <p class="auth-hero-sub">Sign in to explore available hostels, manage your bookings and enjoy a simpler accommodation experience.</p>
+                <h2 id="heroTitle" class="auth-hero-title">Your next home is just a few clicks away.</h2>
+                <p id="heroSub" class="auth-hero-sub">Sign in to explore available hostels, manage your bookings and enjoy a simpler accommodation experience.</p>
             </div>
+            <div class="auth-hero-footer">Connecting Students to Their Ideal Accommodation.</div>
         </div>
 
         <div class="auth-panel">
             <div class="auth-card">
                 <!-- Sign In View -->
                 <div id="signInView">
-                    <h2 class="auth-title">Welcome back!</h2>
-                    <p class="auth-subtitle">Sign in to your HostelEase account to continue.</p>
+                    <h2 id="loginHeading" class="auth-title">Welcome back!</h2>
+                    <p id="loginSubheading" class="auth-subtitle">Sign in to your HostelEase account to continue.</p>
 
                     <div id="loginErrorBox" class="auth-error-box hidden">Invalid email address or password.</div>
 
@@ -39,67 +40,153 @@
                         <button type="submit" class="auth-btn">Sign In</button>
                     </form>
 
-                    <p class="text-center text-sm text-gray-600 mt-5">
+                    <p id="createAccountPrompt" class="text-center text-sm text-gray-600 mt-5">
                         Don't have an account?
                         <button type="button" onclick="toggleAuthMode('register')" class="text-blue-600 font-bold hover:underline">Create Account</button>
                     </p>
 
-                    <div class="mt-5 pt-3 border-t border-gray-200">
-                        <label for="quickLoginSelect" class="block text-xs font-semibold text-gray-500 mb-1">Quick Campus Profile Fill:</label>
-                        <select id="quickLoginSelect" onchange="applyQuickLogin()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-xs bg-white text-gray-700">
-                            <option value="">-- Select a registered student --</option>
-                        </select>
+                    <div class="mt-5 pt-3 border-t border-gray-200 flex justify-between items-center text-xs text-gray-500">
+                        <a href="/?portal=student" class="text-blue-600 font-semibold">Student Login</a>
+                        <a href="/?portal=admin" class="text-blue-600 font-semibold">Admin Login</a>
                     </div>
                 </div>
 
                 <!-- Create Account View -->
                 <div id="registerView" class="hidden">
-                    <h2 class="auth-title">Create Account</h2>
-                    <p class="auth-subtitle">Register your HostelEase student account to get started.</p>
+                    <h2 class="auth-title">Create your account</h2>
+                    <p class="auth-subtitle">Join HostelEase and discover convenient student accommodation.</p>
 
                     <div id="registerErrorBox" class="auth-error-box hidden"></div>
 
                     <form onsubmit="handlePageRegister(event)">
                         <div class="mb-3">
                             <label for="regName" class="auth-label">Full Name</label>
-                            <input type="text" id="regName" required placeholder="e.g. Kwame Mensah" class="auth-input">
-                        </div>
-                        <div class="mb-3">
-                            <label for="regStudentId" class="auth-label">Student Index ID</label>
-                            <input type="text" id="regStudentId" required placeholder="e.g. 5240101420" class="auth-input">
+                            <input type="text" id="regName" required placeholder="Richard Amoako Korang" class="auth-input">
                         </div>
                         <div class="mb-3">
                             <label for="regEmail" class="auth-label">Email Address</label>
-                            <input type="email" id="regEmail" required placeholder="Enter your email address" class="auth-input">
+                            <input type="email" id="regEmail" required placeholder="ramoako300@gmail.com" class="auth-input">
                         </div>
                         <div class="mb-3">
                             <label for="regPhone" class="auth-label">Phone Number</label>
-                            <input type="tel" id="regPhone" required placeholder="e.g. 0551430412" class="auth-input">
+                            <input type="tel" id="regPhone" required placeholder="0551430412" class="auth-input">
                         </div>
-                        <div class="mb-4">
-                            <label for="regPassword" class="auth-label">Password</label>
-                            <input type="password" id="regPassword" required placeholder="Create a password" class="auth-input">
+                        <div class="mb-3">
+                            <label for="regAccountType" class="auth-label">Account Type</label>
+                            <select id="regAccountType" class="auth-input">
+                                <option value="STUDENT" selected>Student</option>
+                            </select>
+                        </div>
+                        <div class="auth-row-2 mb-4">
+                            <div>
+                                <label for="regPassword" class="auth-label">Password</label>
+                                <input type="password" id="regPassword" minlength="8" required placeholder="Minimum 8 characters" class="auth-input">
+                            </div>
+                            <div>
+                                <label for="regConfirmPassword" class="auth-label">Confirm Password</label>
+                                <input type="password" id="regConfirmPassword" minlength="8" required placeholder="Repeat password" class="auth-input">
+                            </div>
                         </div>
                         <button type="submit" id="registerBtn" class="auth-btn">Create Account</button>
                     </form>
 
                     <p class="text-center text-sm text-gray-600 mt-5">
                         Already have an account?
-                        <button type="button" onclick="toggleAuthMode('login')" class="text-blue-600 font-bold hover:underline">Sign In</button>
+                        <button type="button" onclick="toggleAuthMode('login')" class="text-blue-600 font-bold hover:underline">Sign in</button>
                     </p>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Student Dashboard Page (Matches Student Portal Design) -->
+    <div id="studentPage" class="hidden">
+        <header class="bg-white border-b border-gray-200 shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="text-xl font-bold text-gray-900">Hostel<span class="text-blue-600">Ease.</span></span>
+                    <span id="studentHeaderBadge" class="student-badge">STUDENT ACCOUNT</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="switchToAdminBtn" onclick="switchPortal('admin')" class="hidden bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-2 rounded-lg transition">
+                        🛡️ Admin Page
+                    </button>
+                    <span id="studentHeaderName" class="text-xs font-semibold text-gray-700 hidden sm:block"></span>
+                    <button onclick="handleSignOut()" class="bg-gray-100 hover:bg-red-600 hover:text-white text-gray-700 text-xs font-semibold px-3 py-2 rounded-lg border border-gray-200 transition">
+                        Sign Out
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-6xl mx-auto px-4 py-8">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-1">Welcome to your Dashboard</h2>
+                <p class="text-sm text-gray-500 mb-3">Manage your accommodation activities and access your HostelEase services.</p>
+                <span class="student-badge">STUDENT ACCOUNT</span>
+            </div>
+
+            <!-- 3 Student Action Cards -->
+            <div class="student-cards-grid">
+                <div class="student-action-card">
+                    <div class="student-icon-box bg-blue-50 text-blue-600">🏠</div>
+                    <h3 class="text-base font-bold text-gray-900 mb-1">Explore Hostels</h3>
+                    <p class="text-xs text-gray-500 mb-4">Discover available student hostels and find accommodation that suits your needs.</p>
+                    <button onclick="showStudentTab('explore')" class="text-xs font-bold text-blue-600 hover:underline">Explore Hostels &rarr;</button>
+                </div>
+                <div class="student-action-card">
+                    <div class="student-icon-box bg-green-50 text-green-600">📅</div>
+                    <h3 class="text-base font-bold text-gray-900 mb-1">My Bookings</h3>
+                    <p class="text-xs text-gray-500 mb-4">View your hostel booking records and monitor your accommodation requests.</p>
+                    <button onclick="showStudentTab('bookings')" class="text-xs font-bold text-blue-600 hover:underline">View Bookings &rarr;</button>
+                </div>
+                <div class="student-action-card">
+                    <div class="student-icon-box bg-blue-50 text-blue-700">💳</div>
+                    <h3 class="text-base font-bold text-gray-900 mb-1">Payment History</h3>
+                    <p class="text-xs text-gray-500 mb-4">View your payment records and check the status of your hostel payments.</p>
+                    <button onclick="showStudentTab('payments')" class="text-xs font-bold text-blue-600 hover:underline">View Payments &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Student Dynamic Content Panels -->
+            <div id="studentExploreSection" class="mt-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">Available Hostel Rooms</h3>
+                    <button onclick="loadRooms()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 text-xs px-3 py-1.5 rounded-lg font-medium">🔄 Refresh</button>
+                </div>
+                <div id="studentRoomContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+
+            <div id="studentBookingsSection" class="mt-6 hidden">
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">My Bookings</h3>
+                    <div id="studentBookingsList" class="text-xs text-gray-600">Loading your bookings...</div>
+                </div>
+            </div>
+
+            <div id="studentPaymentsSection" class="mt-6 hidden">
+                <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+                    <h3 class="text-lg font-bold text-gray-800 mb-3">Payment History</h3>
+                    <div id="studentPaymentsList" class="text-xs text-gray-600">Loading your payment history...</div>
+                </div>
+            </div>
+
+            <p class="text-center text-xs text-gray-400 mt-8">&copy; 2026 HostelEase. Connecting Students to Their Ideal Accommodation.</p>
+        </main>
+    </div>
+
+    <!-- Admin Dashboard Page (Accessible ONLY by Admin) -->
     <div id="appDashboard" class="hidden">
     <header class="bg-blue-700 text-white shadow-md">
         <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row justify-between items-center gap-3">
             <div>
-                <h1 class="text-2xl font-bold tracking-tight">🏢 HostelEase</h1>
-                <p class="text-xs text-blue-200">Campus Hostel Booking &amp; Allocation System</p>
+                <h1 class="text-2xl font-bold tracking-tight">🏢 HostelEase <span class="text-xs bg-blue-900 px-2 py-0.5 rounded ml-1">ADMIN PAGE</span></h1>
+                <p class="text-xs text-blue-200">Admin Inventory, Paystack &amp; Notification Control</p>
             </div>
             <div class="flex items-center gap-3">
+                <button onclick="switchPortal('student')" class="bg-white hover:bg-blue-50 text-blue-700 text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center gap-1">
+                    <span>🎓</span> Student Page
+                </button>
                 <button onclick="openAddModal()" class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center gap-1">
                     <span>➕</span> Add Room
                 </button>
@@ -146,6 +233,8 @@
                 </div>
             </div>
         </section>
+    </main>
+    </div>
 
         <!-- Payment & Notification Receipt Modal -->
         <div id="receiptModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
@@ -279,8 +368,6 @@
                 </form>
             </div>
         </div>
-    </main>
-    </div>
 
     <script>
         let currentReference = null;
@@ -300,59 +387,70 @@
             }
         }
 
+        function renderRoomCard(r, isAdminView) {
+            return `
+                <div class="bg-white border rounded-xl shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="font-bold text-lg text-gray-800">${r.hostel_name} - ${r.room_number}</h3>
+                            <span class="px-2 py-1 text-xs rounded-full font-semibold ${
+                                r.status === 'AVAILABLE' ? 'bg-green-100 text-green-800' : 
+                                (r.status === 'LOCKED' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')
+                            }">${r.status}</span>
+                        </div>
+                        <p class="text-xs text-gray-500">${r.campus_location} • Gender: <span class="font-medium text-gray-700">${r.gender_type}</span> • Capacity: ${r.capacity} bed</p>
+                        <p class="text-xl font-bold text-blue-700 mt-3">GHS ${Number(r.price_per_semester).toFixed(2)} <span class="text-xs font-normal text-gray-500">/ semester</span></p>
+                    </div>
+
+                    <div class="mt-5 pt-3 border-t border-gray-100">
+                        <button onclick="reserveRoom(${r.id})" ${r.status !== 'AVAILABLE' ? 'disabled' : ''} class="w-full py-2 px-4 rounded-lg font-medium text-sm transition ${
+                            r.status === 'AVAILABLE' ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm' : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                        }">
+                            ${r.status === 'AVAILABLE' ? '🔒 Lock & Reserve Bed' : (r.status === 'LOCKED' ? '⏳ Reserved (Pending Payment)' : '🚫 Occupied')}
+                        </button>
+                        ${isAdminView ? `
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="openEditModal(${r.id})" class="flex-1 text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-1.5 rounded-md transition flex items-center justify-center gap-1">
+                                <span>✏️</span> Edit
+                            </button>
+                            <button onclick="deleteRoom(${r.id}, '${r.room_number}')" class="flex-1 text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold py-1.5 rounded-md transition flex items-center justify-center gap-1">
+                                <span>🗑️</span> Delete
+                            </button>
+                        </div>` : ''}
+                    </div>
+                </div>
+            `;
+        }
+
         async function loadRooms() {
-            const container = document.getElementById('roomContainer');
-            container.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-8">Loading rooms...</p>';
+            const adminContainer = document.getElementById('roomContainer');
+            const studentContainer = document.getElementById('studentRoomContainer');
+            if (adminContainer) adminContainer.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-8">Loading rooms...</p>';
+            if (studentContainer) studentContainer.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-8">Loading rooms...</p>';
             try {
                 const res = await fetch('/api/rooms');
                 allRooms = await res.json();
 
                 if (allRooms.length === 0) {
-                    container.innerHTML = `
-                        <div class="col-span-3 text-center py-12 bg-white rounded-xl border border-dashed border-gray-300 p-8">
-                            <p class="text-gray-500 mb-3">No rooms in inventory yet.</p>
-                            <button onclick="openAddModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Add First Room</button>
-                        </div>
-                    `;
+                    if (adminContainer) {
+                        adminContainer.innerHTML = `
+                            <div class="col-span-3 text-center py-12 bg-white rounded-xl border border-dashed border-gray-300 p-8">
+                                <p class="text-gray-500 mb-3">No rooms in inventory yet.</p>
+                                <button onclick="openAddModal()" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium">Add First Room</button>
+                            </div>
+                        `;
+                    }
+                    if (studentContainer) {
+                        studentContainer.innerHTML = '<p class="text-gray-500 col-span-3 text-center py-8">No rooms available right now.</p>';
+                    }
                     return;
                 }
 
-                container.innerHTML = allRooms.map(r => `
-                    <div class="bg-white border rounded-xl shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between">
-                        <div>
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-bold text-lg text-gray-800">${r.hostel_name} - ${r.room_number}</h3>
-                                <span class="px-2 py-1 text-xs rounded-full font-semibold ${
-                                    r.status === 'AVAILABLE' ? 'bg-green-100 text-green-800' : 
-                                    (r.status === 'LOCKED' ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')
-                                }">${r.status}</span>
-                            </div>
-                            <p class="text-xs text-gray-500">${r.campus_location} • Gender: <span class="font-medium text-gray-700">${r.gender_type}</span> • Capacity: ${r.capacity} bed</p>
-                            <p class="text-xl font-bold text-blue-700 mt-3">GHS ${Number(r.price_per_semester).toFixed(2)} <span class="text-xs font-normal text-gray-500">/ semester</span></p>
-                        </div>
-
-                        <div class="mt-5 pt-3 border-t border-gray-100">
-                            <!-- Student Booking Action -->
-                            <button onclick="reserveRoom(${r.id})" ${r.status !== 'AVAILABLE' ? 'disabled' : ''} class="w-full py-2 px-4 rounded-lg font-medium text-sm transition ${
-                                r.status === 'AVAILABLE' ? 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm' : 'bg-gray-100 text-gray-400 cursor-not-allowed'
-                            }">
-                                ${r.status === 'AVAILABLE' ? '🔒 Lock & Reserve Bed' : (r.status === 'LOCKED' ? '⏳ Reserved (Pending Payment)' : '🚫 Occupied')}
-                            </button>
-
-                            <!-- Admin Actions (Edit & Delete) -->
-                            <div class="flex gap-2 mt-2">
-                                <button onclick="openEditModal(${r.id})" class="flex-1 text-xs bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold py-1.5 rounded-md transition flex items-center justify-center gap-1">
-                                    <span>✏️</span> Edit
-                                </button>
-                                <button onclick="deleteRoom(${r.id}, '${r.room_number}')" class="flex-1 text-xs bg-red-50 hover:bg-red-100 text-red-600 font-semibold py-1.5 rounded-md transition flex items-center justify-center gap-1">
-                                    <span>🗑️</span> Delete
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
+                if (adminContainer) adminContainer.innerHTML = allRooms.map(r => renderRoomCard(r, true)).join('');
+                if (studentContainer) studentContainer.innerHTML = allRooms.map(r => renderRoomCard(r, false)).join('');
             } catch (err) {
-                container.innerHTML = '<p class="text-red-500 col-span-3 text-center">Failed to load rooms from server.</p>';
+                if (adminContainer) adminContainer.innerHTML = '<p class="text-red-500 col-span-3 text-center">Failed to load rooms from server.</p>';
+                if (studentContainer) studentContainer.innerHTML = '<p class="text-red-500 col-span-3 text-center">Failed to load rooms from server.</p>';
             }
         }
 
@@ -455,19 +553,38 @@
         let allUsers = [];
         let currentUser = null;
 
+        const urlParams = new URLSearchParams(window.location.search);
+        const requestedPortal = urlParams.get('portal') || 'student';
+        let activePortal = requestedPortal;
+
+        function isUserAdmin(user) {
+            return Boolean(user && (user.role === 'LEAD_DEV' || user.role === 'ADMIN' || user.student_id === '5240101413'));
+        }
+
+        function initPortalCopy() {
+            const loginHeading = document.getElementById('loginHeading');
+            const loginSub = document.getElementById('loginSubheading');
+            const createPrompt = document.getElementById('createAccountPrompt');
+            if (requestedPortal === 'admin') {
+                if (loginHeading) loginHeading.innerText = 'Admin Portal Sign In';
+                if (loginSub) loginSub.innerText = 'Authorized administrator access only.';
+                if (createPrompt) createPrompt.classList.add('hidden');
+            }
+        }
+
         async function loadUsers() {
+            initPortalCopy();
             try {
                 const res = await fetch('/api/users');
                 if (!res.ok) return;
                 allUsers = await res.json();
 
-                // Populate quick selection list in Login Page & Modal
+                // Populate quick selection list in Modal if present
                 const quickSelect = document.getElementById('quickStudentSelect');
-                const quickLoginSelect = document.getElementById('quickLoginSelect');
-                const optionsHtml = '<option value="">-- Choose a student profile --</option>' +
-                    allUsers.map(u => `<option value="${u.email}">${u.full_name} (${u.student_id})</option>`).join('');
-                if (quickSelect) quickSelect.innerHTML = optionsHtml;
-                if (quickLoginSelect) quickLoginSelect.innerHTML = optionsHtml;
+                if (quickSelect) {
+                    quickSelect.innerHTML = '<option value="">-- Choose a student profile --</option>' +
+                        allUsers.map(u => `<option value="${u.email}">${u.full_name} (${u.student_id})</option>`).join('');
+                }
 
                 // Restore persistent session from localStorage if signed in
                 const saved = localStorage.getItem('hostelease_current_user');
@@ -480,6 +597,14 @@
                     }
                 }
 
+                if (currentUser && isUserAdmin(currentUser) && requestedPortal === 'admin') {
+                    activePortal = 'admin';
+                } else if (currentUser && !isUserAdmin(currentUser)) {
+                    activePortal = 'student';
+                } else if (currentUser && isUserAdmin(currentUser) && !urlParams.get('portal')) {
+                    activePortal = 'admin';
+                }
+
                 renderAuthUI();
             } catch (e) {
                 console.warn("Could not load users:", e);
@@ -487,13 +612,34 @@
             }
         }
 
+        function switchPortal(portal) {
+            if (portal === 'admin' && !isUserAdmin(currentUser)) {
+                return alert('Access denied: Only Admin can open the Admin Page.');
+            }
+            activePortal = portal;
+            renderAuthUI();
+        }
+
         function renderAuthUI() {
             const loginScreen = document.getElementById('loginScreen');
+            const studentPage = document.getElementById('studentPage');
             const appDashboard = document.getElementById('appDashboard');
             const container = document.getElementById('authContainer');
+            const switchToAdminBtn = document.getElementById('switchToAdminBtn');
+            const studentHeaderName = document.getElementById('studentHeaderName');
 
-            if (currentUser) {
-                if (loginScreen) loginScreen.classList.add('hidden');
+            if (!currentUser) {
+                if (loginScreen) loginScreen.classList.remove('hidden');
+                if (studentPage) studentPage.classList.add('hidden');
+                if (appDashboard) appDashboard.classList.add('hidden');
+                return;
+            }
+
+            if (loginScreen) loginScreen.classList.add('hidden');
+            const adminUser = isUserAdmin(currentUser);
+
+            if (adminUser && activePortal === 'admin') {
+                if (studentPage) studentPage.classList.add('hidden');
                 if (appDashboard) appDashboard.classList.remove('hidden');
                 if (container) {
                     container.innerHTML = `
@@ -507,8 +653,81 @@
                     `;
                 }
             } else {
-                if (loginScreen) loginScreen.classList.remove('hidden');
                 if (appDashboard) appDashboard.classList.add('hidden');
+                if (studentPage) studentPage.classList.remove('hidden');
+                if (studentHeaderName) studentHeaderName.innerText = `${currentUser.full_name} (${currentUser.student_id})`;
+                if (switchToAdminBtn) {
+                    if (adminUser) switchToAdminBtn.classList.remove('hidden');
+                    else switchToAdminBtn.classList.add('hidden');
+                }
+            }
+        }
+
+        function showStudentTab(tab) {
+            const exp = document.getElementById('studentExploreSection');
+            const bks = document.getElementById('studentBookingsSection');
+            const pay = document.getElementById('studentPaymentsSection');
+            if (exp) exp.classList.add('hidden');
+            if (bks) bks.classList.add('hidden');
+            if (pay) pay.classList.add('hidden');
+
+            if (tab === 'bookings') {
+                if (bks) bks.classList.remove('hidden');
+                loadStudentBookings();
+            } else if (tab === 'payments') {
+                if (pay) pay.classList.remove('hidden');
+                loadStudentPayments();
+            } else {
+                if (exp) exp.classList.remove('hidden');
+                loadRooms();
+            }
+        }
+
+        async function loadStudentBookings() {
+            const el = document.getElementById('studentBookingsList');
+            if (!el || !currentUser) return;
+            try {
+                const res = await fetch(`/api/bookings/my/${currentUser.id}`);
+                const items = await res.json();
+                if (!items || items.length === 0) {
+                    el.innerHTML = '<p class="text-gray-400">You have no hostel bookings yet. Click Explore Hostels to reserve a bed.</p>';
+                    return;
+                }
+                el.innerHTML = items.map(b => `
+                    <div class="py-2 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-gray-800">${b.hostel_name} - ${b.room_number} (${b.reference})</p>
+                            <p class="text-gray-500">${b.campus_location} • Status: ${b.status}</p>
+                        </div>
+                        <span class="font-bold text-blue-700">GHS ${Number(b.price_per_semester).toFixed(2)}</span>
+                    </div>
+                `).join('');
+            } catch (e) {
+                el.innerHTML = '<p class="text-red-500">Could not load your bookings.</p>';
+            }
+        }
+
+        async function loadStudentPayments() {
+            const el = document.getElementById('studentPaymentsList');
+            if (!el || !currentUser) return;
+            try {
+                const res = await fetch(`/api/payments/my/${currentUser.id}`);
+                const items = await res.json();
+                if (!items || items.length === 0) {
+                    el.innerHTML = '<p class="text-gray-400">No Paystack payments recorded on your account yet.</p>';
+                    return;
+                }
+                el.innerHTML = items.map(p => `
+                    <div class="py-2 border-b border-gray-100 flex justify-between items-center">
+                        <div>
+                            <p class="font-bold text-gray-800">${p.hostel_name} - ${p.room_number} (${p.reference})</p>
+                            <p class="text-gray-500">${p.channel} • ${p.status}</p>
+                        </div>
+                        <span class="font-bold text-green-700">GHS ${Number(p.amount).toFixed(2)}</span>
+                    </div>
+                `).join('');
+            } catch (e) {
+                el.innerHTML = '<p class="text-red-500">Could not load your payment history.</p>';
             }
         }
 
@@ -517,25 +736,21 @@
             const registerView = document.getElementById('registerView');
             const loginErr = document.getElementById('loginErrorBox');
             const regErr = document.getElementById('registerErrorBox');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroSub = document.getElementById('heroSub');
             if (loginErr) loginErr.classList.add('hidden');
             if (regErr) regErr.classList.add('hidden');
 
             if (mode === 'register') {
                 signInView.classList.add('hidden');
                 registerView.classList.remove('hidden');
+                if (heroTitle) heroTitle.innerText = "Find a place you'll love to call home.";
+                if (heroSub) heroSub.innerText = "Discover hostels, explore available rooms and book your ideal student accommodation with confidence.";
             } else {
                 registerView.classList.add('hidden');
                 signInView.classList.remove('hidden');
-            }
-        }
-
-        function applyQuickLogin() {
-            const sel = document.getElementById('quickLoginSelect');
-            const emailInput = document.getElementById('loginEmail');
-            const passInput = document.getElementById('loginPassword');
-            if (sel && sel.value) {
-                if (emailInput) emailInput.value = sel.value;
-                if (passInput && !passInput.value) passInput.value = 'hostelease123';
+                if (heroTitle) heroTitle.innerText = "Your next home is just a few clicks away.";
+                if (heroSub) heroSub.innerText = "Sign in to explore available hostels, manage your bookings and enjoy a simpler accommodation experience.";
             }
         }
 
@@ -550,17 +765,27 @@
                 u.student_id.toLowerCase() === identifier
             );
 
-            if (matched && password.length > 0) {
-                currentUser = matched;
-                localStorage.setItem('hostelease_current_user', JSON.stringify(currentUser));
-                if (errorBox) errorBox.classList.add('hidden');
-                renderAuthUI();
-            } else {
+            if (!matched || password.length === 0) {
                 if (errorBox) {
                     errorBox.innerText = 'Invalid email address or password.';
                     errorBox.classList.remove('hidden');
                 }
+                return;
             }
+
+            if (requestedPortal === 'admin' && !isUserAdmin(matched)) {
+                if (errorBox) {
+                    errorBox.innerText = 'Access denied: Only the Administrator can sign into the Admin Page.';
+                    errorBox.classList.remove('hidden');
+                }
+                return;
+            }
+
+            currentUser = matched;
+            activePortal = isUserAdmin(matched) && requestedPortal === 'admin' ? 'admin' : (isUserAdmin(matched) ? 'admin' : 'student');
+            localStorage.setItem('hostelease_current_user', JSON.stringify(currentUser));
+            if (errorBox) errorBox.classList.add('hidden');
+            renderAuthUI();
         }
 
         async function handlePageRegister(event) {
@@ -568,6 +793,24 @@
             const btn = document.getElementById('registerBtn');
             const errorBox = document.getElementById('registerErrorBox');
             if (errorBox) errorBox.classList.add('hidden');
+
+            const pass = document.getElementById('regPassword').value || '';
+            const confirmPass = document.getElementById('regConfirmPassword').value || '';
+            if (pass.length < 8) {
+                if (errorBox) {
+                    errorBox.innerText = 'Password must be at least 8 characters.';
+                    errorBox.classList.remove('hidden');
+                }
+                return;
+            }
+            if (pass !== confirmPass) {
+                if (errorBox) {
+                    errorBox.innerText = 'Passwords do not match.';
+                    errorBox.classList.remove('hidden');
+                }
+                return;
+            }
+
             if (btn) {
                 btn.disabled = true;
                 btn.innerText = 'Creating Account...';
@@ -576,7 +819,6 @@
             try {
                 const payload = {
                     full_name: document.getElementById('regName').value.trim(),
-                    student_id: document.getElementById('regStudentId').value.trim(),
                     email: document.getElementById('regEmail').value.trim(),
                     phone: document.getElementById('regPhone').value.trim()
                 };
@@ -595,6 +837,7 @@
                 }
                 allUsers.push(data);
                 currentUser = data;
+                activePortal = 'student';
                 localStorage.setItem('hostelease_current_user', JSON.stringify(currentUser));
                 renderAuthUI();
             } catch (err) {

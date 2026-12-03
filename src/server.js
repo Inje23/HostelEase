@@ -227,7 +227,7 @@ app.post('/api/payments/verify', async (req, res) => {
     }
 });
 
-// List verified Paystack payment receipts
+// List verified Paystack payment receipts (all for Admin, or filtered by userId for Student)
 app.get('/api/payments', async (req, res) => {
     try {
         const payments = await db.all(`
@@ -240,6 +240,40 @@ app.get('/api/payments', async (req, res) => {
             ORDER BY p.paid_at DESC
         `);
         res.json(payments);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+// Student-specific bookings & payment history
+app.get('/api/bookings/my/:userId', async (req, res) => {
+    try {
+        const rows = await db.all(`
+            SELECT b.*, r.room_number, r.price_per_semester, h.name as hostel_name, h.campus_location
+            FROM bookings b
+            JOIN rooms r ON b.room_id = r.id
+            JOIN hostels h ON r.hostel_id = h.id
+            WHERE b.user_id = ?
+            ORDER BY b.created_at DESC
+        `, [req.params.userId]);
+        res.json(rows);
+    } catch (err) {
+        res.status(500).json({ error: err.message });
+    }
+});
+
+app.get('/api/payments/my/:userId', async (req, res) => {
+    try {
+        const rows = await db.all(`
+            SELECT p.*, b.room_id, r.room_number, h.name as hostel_name
+            FROM payments p
+            JOIN bookings b ON p.booking_id = b.id
+            JOIN rooms r ON b.room_id = r.id
+            JOIN hostels h ON r.hostel_id = h.id
+            WHERE b.user_id = ?
+            ORDER BY p.paid_at DESC
+        `, [req.params.userId]);
+        res.json(rows);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -311,7 +345,7 @@ app.get('/api/health', async (req, res) => {
 });
 
 const PORT = process.env.PORT || 3000;
-const server = app.listen(PORT, () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
     console.log(`HostelEase server running at http://localhost:${PORT}`);
 });
 
