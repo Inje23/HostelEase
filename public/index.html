@@ -108,6 +108,9 @@
                     <span id="studentHeaderBadge" class="student-badge">STUDENT ACCOUNT</span>
                 </div>
                 <div class="flex items-center gap-2">
+                    <button onclick="openAddModal()" class="bg-green-500 hover:bg-green-600 text-white text-xs font-bold px-3 py-2 rounded-lg shadow-sm transition flex items-center gap-1">
+                        <span>➕</span> Add Room
+                    </button>
                     <button id="switchToAdminBtn" onclick="switchPortal('admin')" class="hidden bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold px-3 py-2 rounded-lg transition">
                         🛡️ Admin Page
                     </button>
@@ -447,7 +450,7 @@
                 }
 
                 if (adminContainer) adminContainer.innerHTML = allRooms.map(r => renderRoomCard(r, true)).join('');
-                if (studentContainer) studentContainer.innerHTML = allRooms.map(r => renderRoomCard(r, false)).join('');
+                if (studentContainer) studentContainer.innerHTML = allRooms.map(r => renderRoomCard(r, true)).join('');
             } catch (err) {
                 if (adminContainer) adminContainer.innerHTML = '<p class="text-red-500 col-span-3 text-center">Failed to load rooms from server.</p>';
                 if (studentContainer) studentContainer.innerHTML = '<p class="text-red-500 col-span-3 text-center">Failed to load rooms from server.</p>';
