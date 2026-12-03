@@ -529,3 +529,28 @@ button, [type='button'], [type='reset'], [type='submit'] {
     padding: 0.35rem 1.15rem;
     display: inline-block;
 }
+
+/* Admin Page Octagonal Cards (8-Sided Chamfered Octagons) */
+.oct-wrap {
+    filter: drop-shadow(0 5px 12px rgba(15, 23, 42, 0.08));
+    transition: transform 160ms ease, filter 160ms ease, background-color 160ms ease;
+    background-color: #cbd5e1;
+    padding: 2px;
+    clip-path: polygon(24px 0%, calc(100% - 24px) 0%, 100% 24px, 100% calc(100% - 24px), calc(100% - 24px) 100%, 24px 100%, 0% calc(100% - 24px), 0% 24px);
+}
+
+.oct-wrap:hover {
+    transform: translateY(-2px);
+    background-color: #1d4ed8;
+    filter: drop-shadow(0 8px 18px rgba(29, 78, 216, 0.15));
+}
+
+.oct-card {
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    clip-path: polygon(23px 0%, calc(100% - 23px) 0%, 100% 23px, 100% calc(100% - 23px), calc(100% - 23px) 100%, 23px 100%, 0% calc(100% - 23px), 0% 23px);
+    padding: 1.5rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}

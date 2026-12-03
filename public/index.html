@@ -300,23 +300,31 @@
         <!-- Room Cards Grid -->
         <div id="roomContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-        <!-- Transactions & Admin Notification Feed -->
+        <!-- Transactions & Admin Notification Feed (Octagonal Panels) -->
         <section id="activitySection" class="mt-5 pt-3 border-t border-gray-200">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-3">
-                <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
-                    <div class="flex justify-between items-center mb-3">
-                        <h3 class="text-base font-bold text-gray-800">💳 Paystack Transactions</h3>
-                        <button onclick="loadPayments()" class="text-xs text-blue-600 font-semibold">Refresh</button>
+                <div class="oct-wrap">
+                    <div class="oct-card">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-base font-bold text-gray-800">💳 Paystack Transactions</h3>
+                                <button onclick="loadPayments()" class="text-xs text-blue-600 font-semibold">Refresh</button>
+                            </div>
+                            <div id="paymentsList" class="text-xs text-gray-600">Loading transactions...</div>
+                        </div>
                     </div>
-                    <div id="paymentsList" class="text-xs text-gray-600">Loading transactions...</div>
                 </div>
 
-                <div class="bg-white border border-gray-200 rounded-xl shadow-sm p-5">
-                    <div class="flex justify-between items-center mb-3">
-                        <h3 class="text-base font-bold text-gray-800">📩 Admin Email &amp; SMS Alerts</h3>
-                        <button onclick="loadNotifications()" class="text-xs text-blue-600 font-semibold">Refresh</button>
+                <div class="oct-wrap">
+                    <div class="oct-card">
+                        <div>
+                            <div class="flex justify-between items-center mb-3">
+                                <h3 class="text-base font-bold text-gray-800">📩 Admin Email &amp; SMS Alerts</h3>
+                                <button onclick="loadNotifications()" class="text-xs text-blue-600 font-semibold">Refresh</button>
+                            </div>
+                            <div id="notificationsList" class="text-xs text-gray-600">Loading alerts...</div>
+                        </div>
                     </div>
-                    <div id="notificationsList" class="text-xs text-gray-600">Loading alerts...</div>
                 </div>
             </div>
         </section>
@@ -475,7 +483,8 @@
         }
 
         function renderRoomCard(r, isAdminView, isHexStudent = false) {
-            const cardClass = isHexStudent ? 'hex-room-card' : 'bg-white border rounded-xl shadow-sm hover:shadow-md transition p-5 flex flex-col justify-between';
+            const cardClass = isHexStudent ? 'hex-room-card' : 'oct-card';
+            const wrapClass = isHexStudent ? 'hex-wrap' : 'oct-wrap';
             const inner = `
                 <div class="${cardClass}">
                     <div>
@@ -508,7 +517,7 @@
                     </div>
                 </div>
             `;
-            return isHexStudent ? `<div class="hex-wrap">${inner}</div>` : inner;
+            return `<div class="${wrapClass}">${inner}</div>`;
         }
 
         function filterStudentRooms() {
