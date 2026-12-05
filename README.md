@@ -22,7 +22,7 @@ Every academic semester, university students face massive challenges securing on
 - **15-Minute Concurrency Lock:** Prevents race conditions and double-booking during room rush.
 - **Cashless Payment Integration:** Supports Mobile Money (MoMo) and Card via the **Paystack Sandbox API**.
 - **Automated Offline Tickets:** Instant confirmation ticket dispatched directly to the student's phone via an **SMS Sandbox Gateway**.
-- **Admin Inventory Management:** Full CRUD capabilities (Add, Edit, Delete rooms) for hall administrators.
+- **Admin Inventory Management:** Full CRUD capabilities (Add rooms, Edit rooms, Delete rooms) for hall administrators.
 
 ---
 
