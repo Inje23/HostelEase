@@ -269,6 +269,8 @@ As Project Lead, **Richard Amoako Korang (`5240101413`)** manages the core **`ma
 | **Sandra Otu** | `5240101415` | [`feature/frontend-ui-sandra`](https://github.com/RichardAmoakoKorang11a/HostelEase/tree/feature/frontend-ui-sandra) | [**PR #4:**](https://github.com/RichardAmoakoKorang11a/HostelEase/pull/4) Standalone Offline CSS, Architecture Studio, 10-Min Demo Guide, and Unit Reflections (Unit 4, 8 & 10) | [**MERGED #4**](https://github.com/RichardAmoakoKorang11a/HostelEase/pull/4) ✅ |
 | **Richard Amoako Korang** | `5240101413` | **`main` (Default Branch)** | **Project Lead:** Express REST API, Concurrency Engine, Gateways & Merged PR Releases | **ACTIVE** 🚀 |
 
+See also: [`CONTRIBUTORS.md`](CONTRIBUTORS.md) for the full Group 2 contributor roster.
+
 ---
 
 ## 📄 License
