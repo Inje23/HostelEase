@@ -1,4 +1,4 @@
-# HostelEase – Campus Hostel Booking & Allocation System
+# HostelEase – Campus Hostel Booking & Allocation System 
 [![Repository](https://img.shields.io/badge/GitHub-RichardAmoakoKorang11a%2FHostelEase-blue.svg)](https://github.com/RichardAmoakoKorang11a/HostelEase)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Build Status](https://img.shields.io/badge/Tests-Passing-brightgreen.svg)]()
