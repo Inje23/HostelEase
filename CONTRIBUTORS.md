@@ -5,3 +5,4 @@
 | [@RichardAmoakoKorang11a](https://github.com/RichardAmoakoKorang11a) | Richard Amoako Korang | `5240101413` | Project Manager | Lead Developer | QA & Tester Lead |
 | [@Inje23](https://github.com/Inje23) | Ibrahim Mohammed | `5240101414` | Architecture & DB Lead | QA & Tester Lead | Documentation Lead |
 | [@osei65631-eng](https://github.com/osei65631-eng) | Adjei Douglas | `5240101412` | QA & Tester Lead | Documentation Lead | Lead Developer |
+| [@Raphinha-max](https://github.com/Raphinha-max) | Osei Sarfo Raphael | `5240101411` | Lead Developer | DevOps & Security Lead | Project Manager |
